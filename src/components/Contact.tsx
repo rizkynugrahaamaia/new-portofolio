@@ -1,199 +1,57 @@
-import React, { useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
-import emailjs from '@emailjs/browser'; // Import EmailJS
+import { Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { profile } from '../data';
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
+const channels = [
+  { icon: MessageCircle, label: 'WhatsApp', value: profile.phoneDisplay, href: profile.whatsapp, external: true },
+  { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}`, external: false },
+  { icon: Linkedin, label: 'LinkedIn', value: 'in/rizkyna2703', href: profile.linkedin, external: true },
+  { icon: Github, label: 'GitHub', value: 'rizkynugrahaamaia', href: profile.github, external: true },
+];
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState('');
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      // Send email using EmailJS
-      await emailjs.send(
-        'service_jo9a9pd', // Replace with your EmailJS Service ID
-        'template_mvrlf3h', // Replace with your EmailJS Template ID
-        {
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-        },
-        '7-kfrRkGqhN2ybXou' // Replace with your EmailJS Public Key
-      );
-
-      // Success message
-      setSubmitMessage('Thank you! Your message has been sent successfully.');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (error) {
-      // Error message
-      console.error('Error:', error); // Log the error for debugging
-      setSubmitMessage('Oops! Something went wrong. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-
-      // Clear success/error message after 5 seconds
-      setTimeout(() => {
-        setSubmitMessage('');
-      }, 5000);
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: <Mail size={24} className="text-indigo-600" />,
-      title: 'Email',
-      content: 'kikiamaia1994@gmail.com',
-      link: 'mailto:kikiamaia1994@gmail.com',
-    },
-    {
-      icon: <Phone size={24} className="text-indigo-600" />,
-      title: 'Phone',
-      content: '085242558379',
-      link: 'tel:+6285242558379',
-    },
-    {
-      icon: <MapPin size={24} className="text-indigo-600" />,
-      title: 'Location',
-      content: 'Makassar, Indonesia',
-      link: null,
-    },
-  ];
-
-  return (
-    <section id="contact" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-indigo-600 mx-auto"></div>
-        </div>
-        
-        <div className="flex flex-col lg:flex-row gap-12">
-          <div className="lg:w-1/3">
-            <h3 className="text-2xl font-semibold mb-6">Contact Information</h3>
-            <p className="text-gray-600 mb-8">
-              Feel free to reach out to me for any questions or opportunities. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+const Contact = () => (
+  <section id="contact" className="bg-white py-20 md:py-28">
+    <div className="container mx-auto px-6">
+      <div className="overflow-hidden rounded-3xl bg-slate-900 px-8 py-12 text-white md:px-14 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-indigo-300">Contact</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Have a project in mind?</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-slate-300">
+              Tell me what you need to build. I usually reply within a day, and WhatsApp is the fastest way to reach me.
             </p>
-            
-            <div className="space-y-6">
-              {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-start">
-                  <div className="mr-4">{info.icon}</div>
-                  <div>
-                    <h4 className="font-semibold">{info.title}</h4>
-                    {info.link ? (
-                      <a href={info.link} className="text-gray-600 hover:text-indigo-600">
-                        {info.content}
-                      </a>
-                    ) : (
-                      <p className="text-gray-600">{info.content}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-600"
+            >
+              <MessageCircle size={20} /> Start a chat on WhatsApp
+            </a>
           </div>
-          
-          <div className="lg:w-2/3">
-            <div className="bg-white rounded-lg shadow-md p-8">
-              <h3 className="text-2xl font-semibold mb-6">Send Me a Message</h3>
-              
-              {submitMessage && (
-                <div className={`mb-6 p-4 rounded-lg ${submitMessage.includes('Thank you') ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                  {submitMessage}
-                </div>
-              )}
-              
-              <form onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <label htmlFor="name" className="block text-gray-700 mb-2">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-gray-700 mb-2">
-                      Your Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                </div>
-                
-                <div className="mb-6">
-                  <label htmlFor="subject" className="block text-gray-700 mb-2">
-                    Subject
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
-                
-                <div className="mb-6">
-                  <label htmlFor="message" className="block text-gray-700 mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  ></textarea>
-                </div>
-                
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors disabled:bg-indigo-400"
+
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {channels.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors hover:bg-white/10"
                 >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            </div>
-          </div>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10">
+                    <Icon size={20} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-slate-400">{label}</span>
+                    <span className="block break-all font-medium">{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Contact;

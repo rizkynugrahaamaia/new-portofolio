@@ -1,77 +1,75 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { profile } from '../data';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Contact', href: '#contact' },
+];
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? 'border-b border-slate-200 bg-white/90 backdrop-blur' : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="text-2xl font-bold text-indigo-600">Portfolio</a>
-        
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name}
-              href={link.href}
-              className="font-medium hover:text-indigo-600 transition-colors"
-            >
-              {link.name}
+      <div className="container mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#home" className="flex items-center gap-2 font-semibold tracking-tight text-slate-900">
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-sm font-bold text-white">RA</span>
+          <span className="hidden sm:inline">Rizky Nugraha Amaia</span>
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((l) => (
+            <a key={l.name} href={l.href} className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+              {l.name}
             </a>
           ))}
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+          >
+            Hire me
+          </a>
         </nav>
-        
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden text-gray-700 focus:outline-none"
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+
+        <button className="text-slate-700 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-      
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white shadow-lg">
-          <div className="container mx-auto px-6 py-4 flex flex-col space-y-4">
-            {navLinks.map((link) => (
-              <a 
-                key={link.name}
-                href={link.href}
-                className="font-medium py-2 hover:text-indigo-600 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
+
+      {open && (
+        <div className="border-t border-slate-200 bg-white md:hidden">
+          <div className="container mx-auto flex flex-col px-6 py-3">
+            {navLinks.map((l) => (
+              <a key={l.name} href={l.href} onClick={() => setOpen(false)} className="py-3 font-medium text-slate-700">
+                {l.name}
               </a>
             ))}
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="my-3 rounded-lg bg-indigo-600 px-4 py-3 text-center font-semibold text-white"
+            >
+              Hire me on WhatsApp
+            </a>
           </div>
         </div>
       )}

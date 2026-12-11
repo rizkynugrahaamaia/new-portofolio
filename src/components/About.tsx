@@ -1,62 +1,56 @@
-const About = () => {
-  return (
-    <section id="about" className="py-20 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-indigo-600 mx-auto"></div>
-        </div>
-        
-        <div className="flex flex-col md:flex-row items-center">
-          <div className="md:w-1/2 mb-10 md:mb-0">
-            <img 
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1772&q=80" 
-              alt="Working on code" 
-              className="rounded-lg shadow-lg w-full max-w-md mx-auto"
-            />
-          </div>
-          
-          <div className="md:w-1/2 md:pl-12">
-            <h3 className="text-2xl font-semibold mb-4">Who I Am</h3>
-            <p className="text-gray-700 mb-6 leading-relaxed">
-              I'm a passionate frontend developer with a strong focus on creating intuitive and performant web applications. 
-              With a background in design and development, I bring a unique perspective to every project.
-            </p>
-            <p className="text-gray-700 mb-6 leading-relaxed">
-              My journey in web development started 5 years ago, and since then, I've worked on various projects ranging from small business websites to complex web applications.
-              I'm constantly learning and exploring new technologies to improve my skills.
-            </p>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              <div>
-                <h4 className="font-semibold mb-2">Name:</h4>
-                <p className="text-gray-700">Rizky Nugraha Amaia</p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Email:</h4>
-                <p className="text-gray-700">kikiamaia1994@gmail.com</p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Location:</h4>
-                <p className="text-gray-700">Makassar, Indonesia</p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Availability:</h4>
-                <p className="text-gray-700">Open to Flexible Work Arrangements (Freelance, Onsite, or Remote)</p>
-              </div>
-            </div>
-            
-            <a 
-              href="/new-portofolio/professional-cv.pdf" 
-              className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors inline-block"
-            >
-              Download Resume
-            </a>
-          </div>
+import { LayoutDashboard, Rocket, Server } from 'lucide-react';
+import SectionTitle from './SectionTitle';
+
+const services = [
+  {
+    icon: LayoutDashboard,
+    title: 'Frontend & UI',
+    text: 'Responsive, accessible interfaces in React, Next.js and TanStack Start, built from a design or a rough idea.',
+  },
+  {
+    icon: Server,
+    title: 'Backend & data',
+    text: 'APIs, auth, databases and integrations with PocketBase, Supabase and Node.js, including notifications and reports.',
+  },
+  {
+    icon: Rocket,
+    title: 'Launch & support',
+    text: 'Deployment to a VPS or Vercel, domain and SSL setup, handover and training so your team can run it.',
+  },
+];
+
+const About = () => (
+  <section id="about" className="bg-white py-20 md:py-28">
+    <div className="container mx-auto px-6">
+      <div className="grid gap-12 lg:grid-cols-2">
+        <SectionTitle eyebrow="About" title="Building useful software since 2019" />
+        <div className="space-y-5 text-lg leading-relaxed text-slate-600">
+          <p>
+            I’m a full stack web developer based in Makassar with more than seven years of experience across
+            enterprise teams, tech companies and independent clients. I started as a back end developer, spent
+            several years focused on frontend at Xsis and Pijar, and now build complete products from database to
+            interface.
+          </p>
+          <p>
+            I like turning manual processes into simple tools: a church’s band schedule, a terminal’s gate
+            transactions, a parking operator’s tariffs. I care about clear UI, reliable data and shipping on time.
+          </p>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
+        {services.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-600 text-white">
+              <Icon size={22} />
+            </div>
+            <h3 className="mt-5 text-lg font-semibold text-slate-900">{title}</h3>
+            <p className="mt-2 leading-relaxed text-slate-600">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default About;
